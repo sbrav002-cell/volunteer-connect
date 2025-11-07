@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Volunteer Connect</title>
+<style>
+:root {
+  --bg1: #6a11cb;
+  --bg2: #2575fc;
+  --btn-gradient: linear-gradient(45deg,#ffd957,#ff7e5f);
+}
+* {box-sizing: border-box; margin:0; padding:0;}
+body {
+  font-family: Inter, system-ui, Roboto, Arial, sans-serif;
+  color: #fff;
+  background: linear-gradient(135deg,var(--bg1),var(--bg2));
+  min-height: 100vh;
+  scroll-behavior: smooth;
+  position: relative;
+}
+.animated-bg {
+  position: fixed; inset:0; z-index:-3;
+  background: linear-gradient(120deg, rgba(106,17,203,0.95), rgba(37,117,252,0.95));
+  background-size:400% 400%;
+  animation: gradientFlow 18s ease-in-out infinite;
+  filter: blur(12px);
+  opacity:0.95;
+}
+@keyframes gradientFlow {
+  0% {background-position:0% 50%;}
+  50% {background-position:100% 50%;}
+  100% {background-position:0% 50%;}
+}
+.float-layer {position:fixed; inset:0; pointer-events:none; z-index:-2;}
+.circle {
+  position:absolute;
+  border-radius:50%;
+  background: rgba(255,255,255,0.06);
+  animation: floatUp var(--dur) linear infinite;
+}
+@keyframes floatUp {
+  0%{transform:translateY(120vh) scale(var(--s));opacity:0}
+  10%{opacity:0.22}
+  50%{opacity:0.45}
+  100%{transform:translateY(-40vh) scale(calc(var(--s)*0.95));opacity:0}
+}
+nav {
+  position: fixed;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 32px;
+  background: rgba(0,0,0,0.15);
+  backdrop-filter: blur(6px);
+  z-index: 10;
+}
+nav .logo {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  cursor:pointer;
+}
+nav .logo img {width:40px;height:40px;}
+nav ul {
+  display:flex;
+  list-style:none;
+  gap:16px;
+}
+nav ul li a {
+  color:#fff;
+  text-decoration:none;
+  font-weight:600;
+  padding:6px 10px;
+  border-radius:6px;
+  transition: all 0.18s;
+}
+nav ul li a:hover {
+  color:#080808;
+  background: rgba(255,255,255,0.12);
+}
+
+section {
+  min-height: 100vh;
+  display:flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items:center;
+  text-align:center;
+  padding: 80px 24px;
+}
+
+h1 {font-size:2.5rem; margin-bottom:12px;}
+p {max-width:800px; line-height:1.6; margin-bottom:16px; color:rgba(255,255,255,0.92);}
+.btn {
+  background: var(--btn-gradient);
+  border:none;
+  padding:14px 28px;
+  font-weight:700;
+  border-radius:10px;
+  cursor:pointer;
+  box-shadow:0 8px 26px rgba(0,0,0,0.24);
+  transition: transform .16s ease, box-shadow .16s;
+}
+.btn:hover {
+  transform: translateY(-4px);
+  box-shadow:0 18px 40px rgba(0,0,0,0.32);
+}
+
+.schools-grid {
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap:18px;
+  margin-top:24px;
+  width:100%;
+  max-width:1000px;
+}
+.school-card {
+  background: rgba(255,255,255,0.08);
+  padding:16px;
+  border-radius:10px;
+  cursor:pointer;
+  transition: transform .18s, background .18s;
+}
+.school-card:hover {
+  transform: translateY(-6px);
+  background: rgba(255,255,255,0.14);
+}
+.school-card h3 {margin-bottom:6px;}
+.school-card small {opacity:0.8;display:block;margin-bottom:8px;}
+.email {display:none; margin-top:8px; color:#fff;}
+.program {font-size:0.95rem; opacity:0.85; margin-bottom:8px;}
+footer {text-align:center; padding:24px; margin-top:24px; color:rgba(255,255,255,0.85);}
+
+#schoolSearch {padding:8px 12px; border-radius:8px; border:none; margin-bottom:20px; width:260px; max-width:90%;}
+
+@media(max-width:680px){h1{font-size:1.8rem}}
+</style>
+</head>
+<body>
+<div class="animated-bg"></div>
+<div class="float-layer" aria-hidden="true">
+  <div class="circle" style="--s:.95;--dur:28s;width:220px;height:220px;left:10%;bottom:-40vh;"></div>
+  <div class="circle" style="--s:.6;--dur:36s;width:140px;height:140px;left:70%;bottom:-30vh;"></div>
+  <div class="circle" style="--s:1.1;--dur:44s;width:300px;height:300px;left:40%;bottom:-60vh;"></div>
+</div>
+
+<nav>
+  <div class="logo" onclick="location.href='#home'">
+    <img src="https://img.icons8.com/ios-filled/100/ffffff/handshake.png" alt="logo">
+    <span>Volunteer Connect</span>
+  </div>
+  <ul>
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#schools">Schools</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section id="home">
+  <h1>Connecting South Florida Businesses with Student Volunteers</h1>
+  <p>Volunteer Connect helps local businesses find motivated student volunteers while making it easy for schools and counselors to coordinate service hours.</p>
+  <button class="btn" onclick="document.getElementById('schools').scrollIntoView({behavior:'smooth'})">Get Started</button>
+</section>
+
+<section id="about">
+  <h1>About Volunteer Connect</h1>
+  <p>Our platform bridges local businesses and student volunteers across South Florida. Students can earn service hours, and businesses gain valuable support for community projects.</p>
+  <p>We make connecting students, counselors, and businesses seamless, helping everyone give back to the community efficiently and safely.</p>
+</section>
+
+<section id="schools">
+  <h1>Schools with Volunteer Hours</h1>
+  <input type="text" id="schoolSearch" placeholder="Search schools by name..." onkeyup="filterSchools()">
+  <div class="schools-grid" id="schoolsGrid">
+    <div class="school-card" onclick="toggleEmail(this)">
+      <h3>Mater Lakes Academy</h3>
+      <small>South Florida, FL</small>
+      <div class="program">Volunteer Programs: Tutoring, Community Projects</div>
+      <div class="email"><strong>Counselor Email:</strong> <a href="mailto:gcastillo@materlakes.org" style="color:#ffd957;">gcastillo@materlakes.org</a></div>
+    </div>
+    <div class="school-card" onclick="toggleEmail(this)">
+      <h3>Miami Senior High School</h3>
+      <small>Miami, FL</small>
+      <div class="program">Volunteer Programs: Environmental, Mentoring</div>
+      <div class="email"><strong>Counselor Email:</strong> <a href="mailto:vcuevas@dadeschools.net" style="color:#ffd957;">vcuevas@dadeschools.net</a></div>
+    </div>
+    <div class="school-card" onclick="toggleEmail(this)">
+      <h3>Coral Gables Senior High School</h3>
+      <small>Coral Gables, FL</small>
+      <div class="program">Volunteer Programs: Tutoring, Community Events</div>
+      <div class="email"><strong>Counselor Email:</strong> <a href="mailto:ssanz@dadeschools.net" style="color:#ffd957;">ssanz@dadeschools.net</a></div>
+    </div>
+    <div class="school-card" onclick="toggleEmail(this)">
+      <h3>Pine Crest School</h3>
+      <small>Fort Lauderdale, FL</small>
+      <div class="program">Volunteer Programs: Tutoring, Arts, Tech</div>
+      <div class="email"><strong>Counselor Email:</strong> <a href="mailto:kathleen.sullivan@pinecrest.edu" style="color:#ffd957;">kathleen.sullivan@pinecrest.edu</a></div>
+    </div>
+    <div class="school-card" onclick="toggleEmail(this)">
+      <h3>South Broward High School</h3>
+      <small>Hollywood, FL</small>
+      <div class="program">Volunteer Programs: Community Service, Mentoring</div>
+      <div class="email"><strong>Counselor Email:</strong> <a href="mailto:luisanatalia.rebellon@browardschools.com" style="color:#ffd957;">luisanatalia.rebellon@browardschools.com</a></div>
+    </div>
+    <div class="school-card" onclick="toggleEmail(this)">
+      <h3>West Boca Raton Community High School</h3>
+      <small>Boca Raton, FL</small>
+      <div class="program">Volunteer Programs: Tutoring, Environmental</div>
+      <div class="email"><strong>Counselor Email:</strong> <a href="mailto:kristin.wasserman@palmbeachschools.org" style="color:#ffd957;">kristin.wasserman@palmbeachschools.org</a></div>
+    </div>
+    <div class="school-card" onclick="toggleEmail(this)">
+      <h3>Doral Academy Charter High School</h3>
+      <small>Doral, FL</small>
+      <div class="program">Volunteer Programs: Community Events, Mentoring</div>
+      <div class="email"><strong>Counselor Email:</strong> <a href="mailto:Cferralls@doralacademyprep.org" style="color:#ffd957;">Cferralls@doralacademyprep.org</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <h1>Contact Us</h1>
+  <p>Businesses can submit their volunteer requests here. We'll connect you with the right students and schools.</p>
+  <form style="display:flex;flex-direction:column;gap:12px;max-width:400px;width:90%;margin-top:16px;" onsubmit="submitForm(event)">
+    <input type="text" name="name" placeholder="Your Name" required style="padding:10px;border-radius:8px;border:none;">
+    <input type="text" name="business" placeholder="Business Name" required style="padding:10px;border-radius:8px;border:none;">
+    <input type="email" name="email" placeholder="Email" required style="padding:10px;border-radius:8px;border:none;">
+    <textarea name="message" placeholder="Type your request..." required style="padding:10px;border-radius:8px;border:none;resize:none;"></textarea>
+    <button type="submit" class="btn">Submit</button>
+  </form>
+</section>
+
+<footer>&copy; 2025 Volunteer Connect — Building community through service.</footer>
+
+<script>
+function toggleEmail(card){
+  const emailDiv = card.querySelector('.email');
+  emailDiv.style.display = emailDiv.style.display==='block'?'none':'block';
+}
+
+// Search/filter schools
+function filterSchools(){
+  const query = document.getElementById('schoolSearch').value.toLowerCase();
+  const cards = document.querySelectorAll('.school-card');
+  cards.forEach(card=>{
+    const name = card.querySelector('h3').innerText.toLowerCase();
+    card.style.display = name.includes(query) ? 'block':'none';
+  });
+}
+
+// Fake form submission (for demo)
+function submitForm(e){
+  e.preventDefault();
+  alert("Thank you! Your message has been sent.");
+  e.target.reset();
+}
+</script>
+</body>
+</html>
